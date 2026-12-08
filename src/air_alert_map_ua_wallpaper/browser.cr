@@ -48,15 +48,10 @@ module AirAlertMapUaWallpaper
     end
 
     def create_firefox_session(driver_path : String) : {Selenium::Driver, Selenium::Session}
-      # Unhandled exception: session not created: Failed to start browser /snap/firefox/current/firefox.launcher: no such file or directory (Selenium::Error)
-      #
-      # ```
-      # sudo mkdir -p /snap/firefox/current
-      # sudo ln -s /usr/bin/firefox /snap/firefox/current/firefox.launcher
-      # ```
       service = Selenium::Service.firefox(driver_path: driver_path)
       driver = Selenium::Driver.for(:firefox, service: service)
       capabilities = Selenium::Firefox::Capabilities.new
+      capabilities.firefox_options.binary = Process.find_executable("firefox")
       capabilities.firefox_options.args = ["-headless"]
 
       session = driver.create_session(capabilities)
