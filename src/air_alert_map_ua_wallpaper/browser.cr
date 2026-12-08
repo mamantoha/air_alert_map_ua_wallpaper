@@ -44,6 +44,12 @@ module AirAlertMapUaWallpaper
       capabilities.logging_prefs = {"browser" => "ALL"}
 
       session = driver.create_session(capabilities)
+      user_agent = session.document_manager.execute_script("return navigator.userAgent").sub("HeadlessChrome", "Chrome")
+      # Use a regular Chrome user agent while preserving the installed version.
+      session.http_client.post(
+        "/session/#{session.id}/goog/cdp/execute",
+        {cmd: "Network.setUserAgentOverride", params: {userAgent: user_agent}}.to_json
+      )
       {driver, session}
     end
 
