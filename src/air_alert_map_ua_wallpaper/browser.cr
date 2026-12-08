@@ -81,6 +81,8 @@ module AirAlertMapUaWallpaper
       local_storage_manager = @session.local_storage_manager
 
       local_storage_manager.item("preset", "\"#{preset}\"")
+      local_storage_manager.item("themeMode", light ? "\"light\"" : "\"dark\"")
+      local_storage_manager.item("autoSwitchDarkMode", "false")
 
       if light
         local_storage_manager.item("darkMode", "false")
